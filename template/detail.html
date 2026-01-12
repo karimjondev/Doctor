@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+
+<!-- index.html  21 Nov 2019 03:44:50 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Doctor - Admin Dashboard Template</title>
+<!-- General CSS Files -->
+  <link rel="stylesheet" href="{% static 'assets/css/app.min.css' %}">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+  <link rel='shortcut icon' type='image/x-icon' href="{% static 'assets/img/favicon.ico'%}" />
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                background: #f5f7fa;
+                padding: 30px;
+            }
+
+            .container {
+                max-width: 1150px;
+                margin: 0 auto;
+                margin-left: 232px;
+            }
+
+            .back-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: white;
+                color: #667eea;
+                padding: 10px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+                margin-bottom: 20px;
+                transition: all 0.3s;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                border: none;
+                cursor: pointer;
+            }
+
+            .back-btn:hover {
+                transform: translateX(-5px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            .detail-card {
+                background: white;
+                border-radius: 12px;
+                padding: 40px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            }
+
+            .detail-header {
+                margin-bottom: 40px;
+                padding-bottom: 30px;
+                border-bottom: 2px solid #f0f0f0;
+            }
+
+            .detail-header h1 {
+                font-size: 32px;
+                color: #2d3748;
+                margin-bottom: 10px;
+            }
+
+            /* Images Gallery */
+            .images-section {
+                margin-bottom: 40px;
+            }
+
+            .images-section h3 {
+                color: #2d3748;
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .images-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .image-card {
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                transition: all 0.3s;
+            }
+
+            .image-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            }
+
+            .image-card img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                cursor: pointer;
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 30px;
+                margin-bottom: 40px;
+            }
+
+            .info-item {
+                padding: 20px;
+                background: #f8fafc;
+                border-radius: 12px;
+                border-left: 4px solid #667eea;
+            }
+
+            .info-label {
+                font-size: 12px;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+
+            .info-value {
+                font-size: 18px;
+                color: #1e293b;
+                font-weight: 600;
+            }
+
+            .progress-section {
+                margin-bottom: 40px;
+            }
+
+            .progress-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+            }
+
+            .progress-header h3 {
+                color: #2d3748;
+                font-size: 18px;
+            }
+
+            .progress-percent {
+                font-size: 24px;
+                font-weight: 700;
+                color: #667eea;
+            }
+
+            .progress-bar-container {
+                width: 100%;
+                height: 12px;
+                background: #e2e8f0;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .progress-bar {
+                height: 100%;
+                background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                border-radius: 10px;
+                transition: width 0.5s ease;
+            }
+
+            .actions {
+                display: flex;
+                gap: 15px;
+                justify-content: flex-end;
+                padding-top: 30px;
+                border-top: 2px solid #f0f0f0;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+                font-size: 14px;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn-secondary {
+                background: white;
+                color: #667eea;
+                border: 2px solid #667eea;
+            }
+
+            .btn-secondary:hover {
+                background: #667eea;
+                color: white;
+            }
+
+            .btn-danger {
+                background: white;
+                color: #dc2626;
+                border: 2px solid #dc2626;
+            }
+
+            .btn-danger:hover {
+                background: #dc2626;
+                color: white;
+            }
+
+            /* Image Modal */
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.9);
+            }
+
+            .modal-content {
+                margin: auto;
+                display: block;
+                max-width: 90%;
+                max-height: 90%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .close {
+                position: absolute;
+                top: 20px;
+                right: 40px;
+                color: #f1f1f1;
+                font-size: 40px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .close:hover {
+                color: #bbb;
+            }
+    </style>
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+    <div class="main-wrapper main-wrapper-1">
+      <div class="navbar-bg"></div>
+      <nav class="navbar navbar-expand-lg main-navbar sticky">
+        <div class="form-inline mr-auto">
+          <ul class="navbar-nav mr-3">
+            <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg
+									collapse-btn"> <i data-feather="align-justify"></i></a></li>
+            <li><a href="#" class="nav-link nav-link-lg fullscreen-btn">
+                <i data-feather="maximize"></i>
+              </a></li>
+            <li>
+              <form class="form-inline mr-auto">
+                <div class="search-element">
+                  <input class="form-control" type="search" placeholder="Search" aria-label="Search" data-width="200">
+                  <button class="btn" type="submit">
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+              </form>
+            </li>
+          </ul>
+        </div>
+        <ul class="navbar-nav navbar-right">
+          <li class="dropdown dropdown-list-toggle"><a href="#" data-toggle="dropdown"
+              class="nav-link nav-link-lg message-toggle"><i data-feather="mail"></i>
+              <span class="badge headerBadge1">
+                6 </span> </a>
+            <div class="dropdown-menu dropdown-list dropdown-menu-right pullDown">
+              <div class="dropdown-header">
+                Messages
+                <div class="float-right">
+                </div>
+              </div>
+              <div class="dropdown-list-content dropdown-list-message">
+                <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar
+											text-white"> <img alt="image" src="{% static 'assets/img/users/user-1.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">John
+                      Deo</span>
+                    <span class="time messege-text">Please check your mail !!</span>
+                    <span class="time">2 Min Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar text-white">
+                    <img alt="image" src="{% static 'assets/img/users/user-2.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">Sarah
+                      Smith</span> <span class="time messege-text">Request for leave
+                      application</span>
+                    <span class="time">5 Min Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar text-white">
+                    <img alt="image" src="{% static 'assets/img/users/user-5.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">Jacob
+                      Ryan</span> <span class="time messege-text">Your payment invoice is
+                      generated.</span> <span class="time">12 Min Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar text-white">
+                    <img alt="image" src="{% static 'assets/img/users/user-4.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">Lina
+                      Smith</span> <span class="time messege-text">hii John, I have upload
+                      doc
+                      related to task.</span> <span class="time">30
+                      Min Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar text-white">
+                    <img alt="image" src="{% static 'assets/img/users/user-3.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">Jalpa
+                      Joshi</span> <span class="time messege-text">Please do as specify.
+                      Let me
+                      know if you have any query.</span> <span class="time">1
+                      Days Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-avatar text-white">
+                    <img alt="image" src="{% static 'assets/img/users/user-2.png' %}" class="rounded-circle">
+                  </span> <span class="dropdown-item-desc"> <span class="message-user">Sarah
+                      Smith</span> <span class="time messege-text">Client Requirements</span>
+                    <span class="time">2 Days Ago</span>
+                  </span>
+                </a>
+              </div>
+              <div class="dropdown-footer text-center">
+                <a href="{% url 'emailinbox' %}">View All <i class="fas fa-chevron-right"></i></a>
+              </div>
+            </div>
+          </li>
+          <li class="dropdown"><a href="#" data-toggle="dropdown"
+              class="nav-link dropdown-toggle nav-link-lg nav-link-user"> <img alt="image" src="{% static 'assets/img/user.png' %}"
+                class="user-img-radious-style"> <span class="d-sm-none d-lg-inline-block"></span></a>
+            <div class="dropdown-menu dropdown-menu-right pullDown">
+              <div class="dropdown-title">Hello Sarah Smith</div>
+              <a href="profile.html" class="dropdown-item has-icon"> <i class="far
+										fa-user"></i> Profile
+
+              </a> <a href="#" class="dropdown-item has-icon"> <i class="fas fa-cog"></i>
+                Settings
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="auth-login.html" class="dropdown-item has-icon text-danger"> <i class="fas fa-sign-out-alt"></i>
+                Logout
+              </a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="main-sidebar sidebar-style-2">
+        <aside id="sidebar-wrapper">
+          <div class="sidebar-brand">
+            <a href="{% url 'home' %}"> <img alt="image" src="{% static 'assets/img/logo.png' %}" class="header-logo" /> <span
+                class="logo-name">Doctor</span>
+            </a>
+          </div>
+          <ul class="sidebar-menu">
+            <li class="menu-header">Main</li>
+            <li class="dropdown active">
+              <a href="{% url 'home' %}" class="nav-link"><i data-feather="monitor"></i><span>Dashboard</span></a>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="briefcase"></i><span>Widgets</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'chart' %}">Chart Widgets</a></li>
+                <li><a class="nav-link" href="{% url 'data' %}">Data Widgets</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="command"></i><span>Apps</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'chat' %}">Chat</a></li>
+                <li><a class="nav-link" href="{% url 'portfolio' %}">Portfolio</a></li>
+                <li><a class="nav-link" href="{% url 'blog' %}">Blog</a></li>
+                <li><a class="nav-link" href="{% url 'calendar' %}">Calendar</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="mail"></i><span>Email</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'emailinbox' %}">Inbox</a></li>
+                <li><a class="nav-link" href="{% url 'emailcompose' %}">Compose</a></li>
+                <li><a class="nav-link" href="{% url 'emailread' %}">read</a></li>
+              </ul>
+            </li>
+            <li class="menu-header">Doctor</li>
+
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="grid"></i><span>Tables</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'datatables' %}">Datatable</a></li>
+                
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="pie-chart"></i><span>Charts</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'chartamchart' %}">amChart</a></li>
+                <li><a class="nav-link" href="{% url 'chartapexchart' %}">apexchart</a></li>
+              </ul>
+            </li>
+            <li class="menu-header">Pages</li>
+            <li class="dropdown">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="user-check"></i><span>Auth</span></a>
+              <ul class="dropdown-menu">
+                <li><a href="{% url 'authlogin' %}">Login</a></li>
+                <li><a href="{% url 'authregister' %}">Register</a></li>
+              </ul>
+            </li>
+            
+          </ul>
+        </aside>
+      </div>
+      <!-- Main Content -->
+       <div class="container">
+        <button class="back-btn" onclick="history.back()">
+            ← Back to Tasks
+        </button>
+
+        <div class="detail-card">
+            <div class="detail-header">
+                <h1>{{ article.title }}</h1>
+            </div>
+
+            <!-- Images Gallery -->
+            <div class="images-section">
+                <h3>Task Images</h3>
+                <div class="images-grid">
+                    <div class="image-card">
+                        <img src="{{ article.image1.url}}" alt="Image 1" onclick="openModal('https://via.placeholder.com/800x600/667eea/ffffff?text=Image+1')">
+                    </div>
+                    <div class="image-card">
+                        <img src="{{ article.image1.url}}" alt="Image 2" onclick="openModal('https://via.placeholder.com/800x600/764ba2/ffffff?text=Image+2')">
+                    </div>
+                    <div class="image-card">
+                        <img src="{{ article.image1.url}}" alt="Image 3" onclick="openModal('https://via.placeholder.com/800x600/f59e0b/ffffff?text=Image+3')">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Date of arrival</div>
+                    <div class="info-value">{{ article.date2 }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Departure date</div>
+                    <div class="info-value">{{ article.date1 }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Time Remaining</div>
+                    <div class="info-value" style="color: #10b981;">4 days</div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <h3>Task Progress (status)</h3>
+                    <span class="progress-percent">{{ article.status }}%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button class="btn btn-danger" onclick="deleteTask()">Delete Task</button>
+                <button class="btn btn-secondary" onclick="editTask()">Edit Task</button>
+                <button class="btn btn-primary" onclick="completeTask()">Mark as Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function openModal(imageSrc) {
+            document.getElementById('imageModal').style.display = 'block';
+            document.getElementById('modalImage').src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        function deleteTask() {
+            if (confirm('Are you sure you want to delete this task?')) {
+                alert('Task deleted!');
+                // window.location.href = '/tasks/';
+            }
+        }
+
+        function editTask() {
+            alert('Edit task functionality');
+            // window.location.href = '/task/edit/1';
+        }
+
+        function completeTask() {
+            if (confirm('Mark this task as complete?')) {
+                document.querySelector('.progress-percent').textContent = '100%';
+                document.querySelector('.progress-bar').style.width = '100%';
+                alert('Task marked as complete!');
+            }
+        }
+    </script>
+    </div>
+    </div>
+  </div>
+<!-- General JS Scripts -->
+  <script src="{% static 'assets/js/app.min.js' %}"></script>
+  <!-- JS Libraies -->
+  <script src="{% static 'assets/bundles/apexcharts/apexcharts.min.js' %}"></script>
+  <!-- Page Specific JS File -->
+  <script src="{% static 'assets/js/page/index.js' %}"></script>
+  <!-- Template JS File -->
+  <script src="{% static 'assets/js/scripts.js' %}"></script>
+  <!-- Custom JS File -->
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+</body>
+
+
+<!-- index.html  21 Nov 2019 03:47:04 GMT -->
+</html>
